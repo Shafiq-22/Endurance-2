@@ -1,0 +1,331 @@
+/* ── Workout Modal ── */
+#wm {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: var(--bg);
+  display: none;
+  flex-direction: column;
+  padding-top: var(--safe-t);
+}
+#wm.on { display: flex; }
+
+.wm-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.wm-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--t1);
+  margin-bottom: 2px;
+}
+
+.wm-counter {
+  font-family: var(--m);
+  font-size: 12px;
+  color: var(--t3);
+  letter-spacing: 0.04em;
+}
+
+.wm-timer {
+  font-family: var(--m);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--p);
+  letter-spacing: 0.04em;
+  padding-top: 2px;
+}
+
+.wm-progress {
+  height: 3px;
+  background: var(--bg3);
+  flex-shrink: 0;
+}
+.wm-progress-fill {
+  height: 100%;
+  background: var(--p);
+  transition: width 0.3s var(--ease);
+  border-radius: 0 2px 2px 0;
+}
+
+.wm-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.wm-inner {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Exercise card in workout */
+.wm-ex-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.wm-ex-header {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+
+.wm-ex-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--t1);
+}
+.wm-ex-sub {
+  font-size: 12px;
+  color: var(--t3);
+  margin-top: 2px;
+}
+
+/* Set rows */
+.wm-sets {
+  padding: 8px 0;
+}
+
+.wm-set-row {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  transition: background 0.1s;
+}
+.wm-set-row.done { background: rgba(76,175,132,0.06); }
+
+.set-num {
+  font-family: var(--m);
+  font-size: 12px;
+  color: var(--t3);
+  text-align: center;
+}
+
+.set-inp {
+  height: 38px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--t1);
+  font-family: var(--m);
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.set-inp:focus { border-color: var(--p); }
+.set-inp.done-inp { border-color: rgba(76,175,132,0.4); color: var(--green); }
+
+.set-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+.set-check svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--t3);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.set-check.done {
+  background: var(--green);
+  border-color: var(--green);
+}
+.set-check.done svg { stroke: #fff; }
+
+/* Column labels */
+.wm-col-labels {
+  display: grid;
+  grid-template-columns: 32px 1fr 1fr auto;
+  gap: 10px;
+  padding: 6px 16px 0;
+}
+.wm-col-lbl {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--t3);
+  text-align: center;
+}
+
+.wm-footer {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px calc(12px + var(--safe-b));
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.wm-footer .btn { flex: 1; }
+
+/* ── Rest Timer ── */
+#rest {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0,0,0,0.94);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px 24px calc(40px + var(--safe-b));
+  text-align: center;
+}
+#rest.on { display: flex; }
+
+.rest-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+
+.rest-countdown {
+  font-family: var(--m);
+  font-size: 80px;
+  font-weight: 300;
+  color: var(--t1);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.rest-next {
+  font-size: 14px;
+  color: var(--t3);
+  max-width: 240px;
+}
+
+.rest-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ── Workout Done ── */
+#wdone {
+  position: fixed;
+  inset: 0;
+  z-index: 450;
+  background: var(--bg);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px calc(40px + var(--safe-b));
+  padding-top: calc(60px + var(--safe-t));
+  overflow-y: auto;
+}
+#wdone.on { display: flex; }
+
+.wdone-inner {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.wdone-title {
+  font-family: var(--m);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p);
+}
+
+.wdone-name {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--t1);
+  line-height: 1.2;
+}
+
+.wdone-stats {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.wdone-stat {
+  flex: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+.wdone-stat-val {
+  font-family: var(--m);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--t1);
+}
+
+.wdone-stat-lbl {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+
+#wdone-pbs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--p15);
+  border: 1px solid var(--p30);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+}
+.pb-label { font-size: 13px; color: var(--t2); }
+.pb-val   { font-family: var(--m); font-size: 14px; color: var(--p); font-weight: 500; }
+
+.wdone-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

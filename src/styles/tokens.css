@@ -1,0 +1,41 @@
+:root {
+  /* Backgrounds */
+  --bg:   #181614;
+  --bg2:  #1f1d1b;
+  --bg3:  #252320;
+  --card: #222019;
+  --border: rgba(255,255,255,0.07);
+
+  /* Text */
+  --t1: #f0ece6;
+  --t2: #b8b0a6;
+  --t3: #7a746c;
+  --t4: #3e3a36;
+
+  /* Brand */
+  --p:   #e8622a;
+  --p15: rgba(232,98,42,0.15);
+  --p30: rgba(232,98,42,0.30);
+
+  /* Status */
+  --green: #4caf84;
+  --red:   #e84242;
+  --amber: #e8a832;
+
+  /* Typography */
+  --s: 'DM Sans', sans-serif;
+  --m: 'DM Mono', monospace;
+
+  /* Layout */
+  --nav-h: 60px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+
+  /* Radius */
+  --r:    12px;
+  --r-sm: 8px;
+  --r-lg: 18px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
