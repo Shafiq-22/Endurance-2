@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#181614" id="theme-color-meta" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FORGE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>FORGE</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/pages.css" />
+  <link rel="stylesheet" href="/src/styles/workout.css" />
+  <style>html { background: #181614; }</style>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── User Select Screen ── -->
+    <div id="pg-users">
+      <div class="users-inner">
+        <div class="users-logo">FORGE</div>
+        <div class="users-sub">Select your profile</div>
+        <div id="users-list"></div>
+        <button class="btn btn-s btn-full" onclick="window._startNewUser()" style="margin-top:20px">+ New Profile</button>
+      </div>
+    </div>
+
+    <!-- ── Onboarding ── -->
+    <div id="pg-onboard">
+      <div id="ob-body">
+        <div id="ob-fill"><div id="ob-fill-bar" style="width:0%"></div></div>
+        <!-- Steps rendered dynamically -->
+      </div>
+      <div id="ob-nav">
+        <!-- Navigation buttons rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- ── Today Page ── -->
+    <div id="pg-today" class="pg on">
+      <div class="pg-inner">
+        <!-- Rendered by initToday() -->
+      </div>
+    </div>
+
+    <!-- ── Train Page ── -->
+    <div id="pg-train" class="pg">
+      <div class="pg-inner">
+        <!-- Rendered by renderTrain() -->
+      </div>
+    </div>
+
+    <!-- ── Track Page ── -->
+    <div id="pg-track" class="pg">
+      <div class="pg-inner">
+        <!-- Rendered by renderTracker() -->
+      </div>
+    </div>
+
+    <!-- ── Coach Page ── -->
+    <div id="pg-coach" class="pg">
+      <div class="coach-header-wrap">
+        <div class="coach-header-inner">
+          <div class="coach-title">FORGE Coach</div>
+          <button class="btn btn-g btn-sm" onclick="window._clearChat()">Clear</button>
+        </div>
+      </div>
+      <div class="chat-msgs-wrap">
+        <div class="chat-msgs-inner">
+          <!-- Chat messages rendered dynamically -->
+        </div>
+      </div>
+      <div class="chat-chips-wrap">
+        <!-- Prompt chips rendered dynamically -->
+      </div>
+      <div class="chat-input-wrap">
+        <div class="chat-input-inner">
+          <textarea id="chat-in" placeholder="Ask your coach..." rows="1"></textarea>
+          <button id="chat-send" class="btn btn-p" onclick="window._sendMsg()">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Settings Page ── -->
+    <div id="pg-settings" class="pg">
+      <div class="pg-inner">
+        <!-- Rendered by renderSettings() -->
+      </div>
+    </div>
+
+    <!-- ── Bottom Navigation ── -->
+    <nav id="nav">
+      <div class="nav-inner">
+        <button class="ni on" onclick="window._goTab('today')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M18.36 5.64l1.41-1.41"/></svg>
+          Today
+        </button>
+        <button class="ni" onclick="window._goTab('train')">
+          <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11M6.5 12h11M6.5 17.5h11"/><circle cx="3.5" cy="6.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="17.5" r="1"/></svg>
+          Train
+        </button>
+        <button class="ni" onclick="window._goTab('track')">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Track
+        </button>
+        <button class="ni" onclick="window._goTab('coach')">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Coach
+        </button>
+        <button class="ni" onclick="window._goTab('settings')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Workout Modal ── -->
+    <div id="wm">
+      <div class="wm-header">
+        <div>
+          <div id="wm-title" class="wm-title">Workout</div>
+          <div id="wm-counter" class="wm-counter">0 / 0 sets</div>
+        </div>
+        <div id="wm-timer" class="wm-timer">00:00</div>
+      </div>
+      <div class="wm-progress">
+        <div id="wm-progress-fill" class="wm-progress-fill" style="width:0%"></div>
+      </div>
+      <div class="wm-body">
+        <div class="wm-inner">
+          <div id="wm-ex-list"></div>
+        </div>
+      </div>
+      <div class="wm-footer">
+        <button class="btn btn-g" onclick="window._savePartial()">Save Partial</button>
+        <button class="btn btn-d" onclick="window._closeWorkout()">End</button>
+      </div>
+    </div>
+
+    <!-- ── Rest Timer ── -->
+    <div id="rest">
+      <div class="rest-label">Rest</div>
+      <div id="rest-countdown" class="rest-countdown">60</div>
+      <div id="rest-next" class="rest-next">Next exercise</div>
+      <div class="rest-actions">
+        <button class="btn btn-g" onclick="window._addRestTime()">+15s</button>
+        <button class="btn btn-s" onclick="window._skipRest()">Skip</button>
+      </div>
+    </div>
+
+    <!-- ── Workout Done ── -->
+    <div id="wdone">
+      <div class="wdone-inner">
+        <div class="wdone-title">Workout Complete</div>
+        <div id="wdone-name" class="wdone-name"></div>
+        <div class="wdone-stats">
+          <div class="wdone-stat">
+            <div id="wdone-dur" class="wdone-stat-val">—</div>
+            <div class="wdone-stat-lbl">Duration</div>
+          </div>
+          <div class="wdone-stat">
+            <div id="wdone-sets" class="wdone-stat-val">—</div>
+            <div class="wdone-stat-lbl">Sets</div>
+          </div>
+          <div class="wdone-stat">
+            <div id="wdone-exs" class="wdone-stat-val">—</div>
+            <div class="wdone-stat-lbl">Exercises</div>
+          </div>
+        </div>
+        <div id="wdone-pbs"></div>
+        <div class="wdone-actions">
+          <button class="btn btn-p btn-full" onclick="window._saveWk()">Save Workout</button>
+          <button class="btn btn-g btn-full" onclick="window._closeWorkout()">Discard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Photo Viewer ── -->
+    <div id="photo-viewer">
+      <img id="pv-img" src="" alt="Progress photo" />
+      <div id="pv-date" style="font-family:var(--m);font-size:10px;letter-spacing:0.1em;color:var(--t3);margin-top:12px"></div>
+      <div class="pv-actions">
+        <button class="btn btn-s" onclick="window._sharePhoto()">Share</button>
+        <button class="btn btn-d" onclick="window._deletePhoto()">Delete</button>
+        <button class="btn btn-g" onclick="document.getElementById('photo-viewer').classList.remove('on')">Close</button>
+      </div>
+    </div>
+
+    <!-- ── Bottom Sheets ── -->
+
+    <!-- Weight Log Sheet -->
+    <div id="sh-wt" class="bk">
+      <div class="sh">
+        <div class="sh-title">Log Weight</div>
+        <div class="fgroup">
+          <label class="flabel">Weight (kg)</label>
+          <input id="wt-val" class="inp" type="text" inputmode="decimal" placeholder="75.5" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Date</label>
+          <input id="wt-date" class="inp" type="date" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Note (optional)</label>
+          <input id="wt-note" class="inp" type="text" placeholder="Morning, fasted..." />
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._logWeight()">Save</button>
+      </div>
+    </div>
+
+    <!-- Body Measurements Sheet -->
+    <div id="sh-body" class="bk">
+      <div class="sh">
+        <div class="sh-title">Log Measurements</div>
+        <div class="ob-dual">
+          <div class="fgroup"><label class="flabel">Chest (cm)</label><input id="body-chest" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Waist (cm)</label><input id="body-waist" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Hips (cm)</label><input id="body-hips" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Arms (cm)</label><input id="body-arms" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Thighs (cm)</label><input id="body-thighs" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Shoulders (cm)</label><input id="body-shoulders" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Neck (cm)</label><input id="body-neck" class="inp" type="text" inputmode="decimal" /></div>
+          <div class="fgroup"><label class="flabel">Body Fat %</label><input id="body-bodyfat" class="inp" type="text" inputmode="decimal" /></div>
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._logBody()">Save</button>
+      </div>
+    </div>
+
+    <!-- Skill Log Sheet -->
+    <div id="sh-skill" class="bk">
+      <div class="sh">
+        <div id="sh-skill-title" class="sh-title">Log Skill</div>
+        <div class="fgroup">
+          <label class="flabel">Value (<span id="sk-log-unit"></span>)</label>
+          <input id="sk-log-val" class="inp" type="text" inputmode="decimal" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Note (optional)</label>
+          <input id="sk-log-note" class="inp" type="text" />
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._logSkill()">Save</button>
+      </div>
+    </div>
+
+    <!-- New Skill Track Sheet -->
+    <div id="sh-new-skill-track" class="bk">
+      <div class="sh">
+        <div class="sh-title">New Skill Track</div>
+        <div class="fgroup">
+          <label class="flabel">Name</label>
+          <input id="sk-name" class="inp" type="text" placeholder="Pull-ups, 5k Time..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Unit</label>
+          <input id="sk-unit" class="inp" type="text" placeholder="reps, mins, kg..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Goal (optional)</label>
+          <input id="sk-goal" class="inp" type="text" inputmode="decimal" placeholder="20" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Direction</label>
+          <select id="sk-direction" class="inp">
+            <option value="higher">Higher is better</option>
+            <option value="lower">Lower is better</option>
+          </select>
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._addSkillTrack()">Create Track</button>
+      </div>
+    </div>
+
+    <!-- Custom Metric Sheet -->
+    <div id="sh-cm" class="bk">
+      <div class="sh">
+        <div class="sh-title">New Custom Metric</div>
+        <div class="fgroup">
+          <label class="flabel">Name</label>
+          <input id="cm-name" class="inp" type="text" placeholder="Sleep Quality, Energy..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Unit</label>
+          <input id="cm-unit" class="inp" type="text" placeholder="hrs, 1-10, bpm..." />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Icon (emoji)</label>
+          <input id="cm-icon" class="inp" type="text" placeholder="😴" maxlength="2" />
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._addCMetric()">Create Metric</button>
+      </div>
+    </div>
+
+    <!-- Custom Metric Log Sheet -->
+    <div id="sh-cl" class="bk">
+      <div class="sh">
+        <div id="sh-cl-title" class="sh-title">Log Metric</div>
+        <div class="fgroup">
+          <label class="flabel">Value (<span id="sh-cl-unit"></span>)</label>
+          <input id="cl-val" class="inp" type="text" inputmode="decimal" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Note (optional)</label>
+          <input id="cl-note" class="inp" type="text" />
+        </div>
+        <button class="btn btn-p btn-full" onclick="window._logCMetric()">Save</button>
+      </div>
+    </div>
+
+    <!-- Custom Workout Sheet -->
+    <div id="sh-cw" class="bk">
+      <div class="sh">
+        <div id="sh-cw-title" class="sh-title">New Custom Workout</div>
+        <div class="fgroup">
+          <label class="flabel">Workout Name</label>
+          <input id="cw-name" class="inp" type="text" placeholder="My Upper Body Routine" />
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Category</label>
+          <select id="cw-category" class="inp">
+            <option value="push">Push</option>
+            <option value="pull">Pull</option>
+            <option value="legs">Legs</option>
+            <option value="full">Full Body</option>
+            <option value="core">Core</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="div"></div>
+        <div class="sh-label">Exercises</div>
+        <div id="cw-ex-list"></div>
+        <div class="bk-card" style="margin-top:12px">
+          <div class="sh-label">Add Exercise</div>
+          <div class="fgroup">
+            <label class="flabel">Exercise Name</label>
+            <input id="cw-ex-name" class="inp" type="text" placeholder="Push-ups" />
+          </div>
+          <div class="ob-dual">
+            <div class="fgroup">
+              <label class="flabel">Sets</label>
+              <input id="cw-ex-sets" class="inp" type="text" inputmode="numeric" placeholder="3" value="3" />
+            </div>
+            <div class="fgroup">
+              <label class="flabel">Reps</label>
+              <input id="cw-ex-reps" class="inp" type="text" placeholder="10-12" />
+            </div>
+          </div>
+          <div class="ob-dual">
+            <div class="fgroup">
+              <label class="flabel">Rest (secs)</label>
+              <input id="cw-ex-rest" class="inp" type="text" inputmode="numeric" placeholder="60" value="60" />
+            </div>
+            <div class="fgroup">
+              <label class="flabel">Note</label>
+              <input id="cw-ex-note" class="inp" type="text" placeholder="Form tip..." />
+            </div>
+          </div>
+          <button class="btn btn-s btn-full" onclick="window._addCWEx()">+ Add Exercise</button>
+        </div>
+        <div style="margin-top:16px">
+          <button class="btn btn-p btn-full" onclick="window._saveCW()">Save Workout</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Toast ── -->
+    <div id="toast"></div>
+
+  </div><!-- #app -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
